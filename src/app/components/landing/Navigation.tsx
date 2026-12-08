@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Button } from './ui/Button';
+import { Button } from '../ui/Button';
 
 const medicalCross = "/assets/medical-logo.png";
 const links = [

@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "14.18"
   }
   graphql_public: {
     Tables: {
@@ -51,6 +51,7 @@ export type Database = {
           status: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           appointment_date: string
           appointment_time: string
@@ -90,6 +91,34 @@ export type Database = {
           },
         ]
       }
+      contact_submissions: {
+        Row: {
+          created_at: string | null
+          email: string
+          full_name: string
+          id: string
+          inquiry_topic: string
+          message: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          email: string
+          full_name: string
+          id?: string
+          inquiry_topic: string
+          message: string
+        }
+        Update: {
+          created_at?: string | null
+          email?: string
+          full_name?: string
+          id?: string
+          inquiry_topic?: string
+          message?: string
+        }
+        Relationships: []
+      }
       departments: {
         Row: {
           created_at: string | null
@@ -97,6 +126,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -121,6 +151,7 @@ export type Database = {
           patient_id: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           condition: string
           created_at?: string | null
@@ -162,6 +193,7 @@ export type Database = {
           role: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string | null
@@ -193,6 +225,7 @@ export type Database = {
           department_id: string
           specialist_id: string
         }
+        ComputedFields: never
         Insert: {
           department_id: string
           specialist_id: string
@@ -235,6 +268,7 @@ export type Database = {
           qualification: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           bio?: string | null
           consultation_fee?: number | null
