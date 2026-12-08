@@ -1,9 +1,9 @@
-import HeroSection from "./components/HeroSection";
-import SpecializedUnits from "./components/Departments";
-import Specialists from "./components/SpecialistCard"
-import ProcessSection from "./components/ProcessSection";
-import AboutSection from "./components/AboutSection";
-import ConsultationSection from "./components/Consultation";
+import HeroSection from "./components/landing/HeroSection";
+import SpecializedUnits from "./components/landing/Departments";
+import Specialists from "./components/landing/SpecialistCard"
+import ProcessSection from "./components/landing/ProcessSection";
+import AboutSection from "./components/landing/AboutSection";
+import ConsultationSection from "./components/landing/Consultation";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -13,12 +13,12 @@ export const metadata: Metadata = {
 export default function Home() {
     return (
         <>
-       <HeroSection/>
-       <SpecializedUnits />
-       <Specialists/>
-       <ProcessSection/>
-       <AboutSection/>
-       <ConsultationSection/>
+            <HeroSection />
+            <SpecializedUnits />
+            <Specialists />
+            <ProcessSection />
+            <AboutSection />
+            <ConsultationSection />
         </>
     );
 }

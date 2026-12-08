@@ -3,6 +3,8 @@ import { PhoneCall, Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { Database } from "@/types/database.types";
 import SpecialistCard from "./SpecialistCard";
+import EmptyState from "../../components/ui/EmptyState";
+import { Button } from "../../components/ui/Button";
 
 
 interface SpecialtySelection {
@@ -65,6 +67,14 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
                 ? prev.filter((id) => id !== specialtyId)
                 : [...prev, specialtyId]
         );
+    }
+
+    function handleResetFilters() {
+        setSearchQuery("");
+        setSelectedSpecialty([]);
+        setAvailable(false);
+        setAvailability("");
+        setFee(300);
     }
 
 
@@ -154,8 +164,8 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
     
 
     return (
-        <div className="flex flex-col lg:flex-row gap-8">
-            <aside className="w-80 bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-6 m-8">
+        <div className="flex flex-col lg:flex-row gap-8 px-4 sm:px-6 lg:px-8 pb-12">
+            <aside className="w-full lg:w-80 shrink-0 bg-white rounded-2xl border border-slate-100 shadow-sm p-6 flex flex-col gap-6">
 
                 {/* Header */}
                 <div className="flex items-center justify-between pb-2 border-b border-slate-100">
@@ -293,7 +303,7 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
             </aside>
 
             {/* Result display along side the SortBy Dropdown*/}
-            <main>
+            <section className="flex-1 min-w-0 w-full flex flex-col">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                     <p className="text-sm text-slate-600">
                        Showing {filteredSpecialists.length} of {specialists.length} specialists
@@ -319,7 +329,7 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
                 </div>
 
                 {/* Specialist cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {filteredSpecialists.length > 0 ? (
                         filteredSpecialists.map((specialist) => (
                             <SpecialistCard
@@ -328,12 +338,19 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
                             />
                         ))
                     ) : (
-                        <div className="col-span-full py-10 text-center text-slate-500">
-                            No specialists match was found
+                        <div className="flex-1 flex items-center justify-center py-8">
+                        <EmptyState className="w-full max-w-lg" icon={<Search className="w-6 h-6"/>}
+                        title="No matching specialists found" description="Try adjusting your search term, specialty selection, or maxium consultation fee."
+                        action={
+                            <Button variant="secondary" size="sm" onClick={handleResetFilters}>
+                                Clear Filters
+                            </Button>
+                        }
+                        />
                         </div>
                     )}
                 </div>
-            </main>
+            </section>
         </div>
     );
 }
