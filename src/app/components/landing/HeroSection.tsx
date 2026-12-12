@@ -1,5 +1,4 @@
 import Image from "next/image";
-import HeroSearch from "./HeroSearch";
 
 const heroBg = "/assets/doctors-are-here-for-you.jpg";
 
@@ -62,7 +61,6 @@ export default function HeroSection() {
                     </div>
 
                 </div>
-                <HeroSearch />
             </div>
         </section>
     );

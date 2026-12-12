@@ -239,7 +239,7 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
                             />
 
                             <span className="text-sm font-medium text-gray-700">
-                                Accepting Appointments
+                                Available For Appointments
                             </span>
                         </label>
                     </div>
