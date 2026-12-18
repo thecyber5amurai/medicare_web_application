@@ -14,10 +14,10 @@ export default function Home() {
     return (
         <>
             <HeroSection />
+            <AboutSection />
             <SpecializedUnits />
             <Specialists />
             <ProcessSection />
-            <AboutSection />
             <ConsultationSection />
         </>
     );

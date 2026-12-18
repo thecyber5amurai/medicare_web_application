@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Calendar, Building2, Check } from "lucide-react";
 import type { Database } from "@/types/database.types";
-import { Button } from "../../components/ui/Button";
+import { Button } from "../ui/Button";
 
 interface SpecialistCardProps {
   id: string;

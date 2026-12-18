@@ -44,19 +44,19 @@ export default function Footer() {
                                 </div>
                             </Link>
                         </div>
-                        <p className="text-lg text-gray-500">
+                        <p className="text-base text-gray-500">
                             Next-generation healthcare delivering clinical precision, patient dignity, and comprehensive in-person medical care.
                         </p>
 
                         {/* Badges */}
                         <div className="flex flex-wrap gap-2 pt-2">
-                            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-base font-medium border border-slate-100">
+                            <span className="inline-flex items-center gap-1 bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-medium border border-slate-100">
                                 <CircleCheck className="w-4 h-4 text-sky-700" /> HIPAA Compliant
                             </span>
-                            <span className="inline-flex items-center gap-1 bg-slate-50 text-slate-700 px-3 py-1 rounded-full text-base font-medium border border-slate-100">
+                            <span className="inline-flex items-center gap-1 bg-slate-50 text-slate-700 px-3 py-1 rounded-full text-xs font-medium border border-slate-100">
                                 <Award className="w-4 h-4 text-sky-600" /> JCAHO Accredited
                             </span>
-                            <span className="inline-flex items-center gap-1 bg-slate-50 text-slate-700 px-3 py-1 rounded-full text-base font-medium border border-slate-100">
+                            <span className="inline-flex items-center gap-1 bg-slate-50 text-slate-700 px-3 py-1 rounded-full text-xs font-medium border border-slate-100">
                                 <ShieldCheck className="w-4 h-4 text-sky-700" /> Board-Certified Faculty
                             </span>
                         </div>
@@ -77,7 +77,7 @@ export default function Footer() {
                     </div>
                     <div>
                         <h3 className="font-semibold text-slate-900 mb-4 text-lg">Quick Links</h3>
-                        <ul className="space-y-3 text-base">
+                        <ul className="space-y-3 text-sm">
                             {links.map((link) => (
                                 <li key={link.href}>
                                     <Link href={link.href} className="hover:text-sky-300 transition-colors">
@@ -89,7 +89,7 @@ export default function Footer() {
                     </div>
                     <div>
                         <h3 className="font-semibold text-slate-900 mb-4 text-lg">Specialists</h3>
-                        <ul className="space-y-3 text-base">
+                        <ul className="space-y-3 text-sm">
                             {departmentLinks.map((link) => (
                                 <li key={link.href}>
                                     <Link href={link.href} className="hover:text-sky-300 transition-colors">
@@ -101,7 +101,7 @@ export default function Footer() {
                     </div>
                     <div>
                         <h3 className="font-semibold text-slate-900 mb-4 text-lg">Patient Care</h3>
-                        <ul className="space-y-3 text-base">
+                        <ul className="space-y-3 text-sm">
                             {patientCareLinks.map((link) => (
                                 <li key={link.href}>
                                     <Link href={link.href} className="hover:text-sky-300 transition-colors">

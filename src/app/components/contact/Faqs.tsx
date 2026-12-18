@@ -5,7 +5,7 @@ import {
   CalendarCheck,
   CalendarPlus,
 } from "lucide-react";
-import FaqItem from "./FaqItem";
+import FaqItem from "../../components/contact/FaqItem";
 
 const faqItems = [
   {
@@ -43,11 +43,11 @@ export default function Faqs() {
     <section className="py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-screen-2xl mx-auto space-y-10">
         <div className="text-center space-y-3">
-          <div className="inline-flex gap-2 items-center px-4 py-2 text-sm font-semibold tracking-wider bg-slate-200 text-slate-700 uppercase rounded-full">
+          <div className="inline-flex gap-2 items-center px-4 py-2 text-xs font-semibold tracking-wider bg-slate-200 text-slate-700 uppercase rounded-full">
             <CircleQuestionMark className="w-6 h-6 text-sky-700" />
             <span>PATIENT FAQS</span>
           </div>
-          <h2 className="text-4xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
             Frequently Asked Questions
           </h2>
           <p className="max-w-2xl mx-auto text-base text-slate-600">

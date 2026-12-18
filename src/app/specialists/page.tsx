@@ -1,6 +1,6 @@
 import { AlertCircle, Search } from "lucide-react";
 import { createClient } from "../lib/supabase/server";
-import SpecialistFilter from "./components/SpecialistsFilter";
+import SpecialistFilter from "../components/specialists/SpecialistsFilter";
 import EmptyState from "../components/ui/EmptyState";
 import { Button } from "../components/ui/Button";
 
@@ -51,12 +51,12 @@ export default async function SpecialistsPage() {
     <div className="flex flex-col gap-8">
       {/* Shared page header rendered once across all states */}
       <div className="space-y-3 max-w-2xl px-4 sm:px-6 lg:px-8">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50/80 text-sky-500 text-sm font-medium border border-indigo-100/50">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50/80 text-sky-500 text-xs font-medium border border-indigo-100/50">
           <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
           <span>Verified Medical Staff • Board Certified Directory</span>
         </div>
 
-        <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
           Find Qualified Medical Specialists
         </h1>
 

@@ -2,7 +2,7 @@
 import { PhoneCall, Search, SlidersHorizontal } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { Database } from "@/types/database.types";
-import SpecialistCard from "./SpecialistCard";
+import SpecialistCard from "../../components/specialists/SpecialistCard";
 import EmptyState from "../../components/ui/EmptyState";
 import { Button } from "../../components/ui/Button";
 
@@ -95,7 +95,7 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
             }
         }
         return counts;
-    }, [specialists, specialties]); 
+    }, [specialists, specialties]);
 
     const availableCount = specialists.filter((specialist) => specialist.is_available === true).length;
 
@@ -161,7 +161,7 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
         selectedSpecialty,
         sortOption
     ]);
-    
+
 
     return (
         <div className="flex flex-col lg:flex-row gap-8 px-4 sm:px-6 lg:px-8 pb-12">
@@ -186,7 +186,7 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
                             type="search"
                             value={searchQuery}
                             placeholder="e.g. Vance, St. Jude...."
-                            className="w-full pl-9 pr-3 py-2 text-sm bg-slate-50/50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                            className="w-full pl-9 pr-3 py-2 text-base sm:text-sm bg-slate-50/50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
                             onChange={(e) => setSearchQuery(e.target.value)}
                         />
                     </div>
@@ -207,7 +207,7 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
                                 onChange={() => setSelectedSpecialty([])}
                                 className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 w-4 h-4"
                             />
-                            <span className="text-slate-700 text-base">
+                            <span className="text-slate-700 text-sm">
                                 All Specialists
                             </span>
                         </label>
@@ -220,9 +220,9 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
                                         onChange={() => handleSpecialtyChange(specialty.id)}
                                         className="rounded border-slate-300 text-blue-600 focus:ring-blue-500 w-4 h-4"
                                     />
-                                    <span className="text-slate-700 group-hover:text-slate-900 text-base">{specialty.name}</span>
+                                    <span className="text-slate-700 group-hover:text-slate-900 text-sm">{specialty.name}</span>
                                 </div>
-                                <span className="text-sm bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-medium">
+                                <span className="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full font-medium">
                                     {departmentCounts[specialty.id] ?? 0}
                                 </span>
                             </label>
@@ -281,7 +281,7 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
                         onChange={(e) => setFee(Number(e.target.value))}
                         className="w-full accent-sky-900 cursor-pointer"
                     />
-                    <div className="flex justify-between text-[12px] text-slate-400 font-medium">
+                    <div className="flex justify-between text-xs text-slate-400 font-medium">
                         <span>$50</span>
                         <span>$300+</span>
                     </div>
@@ -293,7 +293,7 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
                         <PhoneCall className="w-3.5 h-3.5" />
                         <span>Need Immediate Triage?</span>
                     </div>
-                    <p className="text-[12px] text-slate-600 leading-relaxed">
+                    <p className="text-xs text-slate-600 leading-relaxed">
                         24/7 on-call nurse line for quick clinical guidance.
                     </p>
                     <a href="tel:18006334227" className="text-sm font-semibold text-sky-900 hover:underline inline-flex items-center gap-1">
@@ -306,7 +306,7 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
             <section className="flex-1 min-w-0 w-full flex flex-col">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                     <p className="text-sm text-slate-600">
-                       Showing {filteredSpecialists.length} of {specialists.length} specialists
+                        Showing {filteredSpecialists.length} of {specialists.length} specialists
                     </p>
 
                     <div className="flex items-center gap-2">
@@ -339,14 +339,14 @@ export default function SpecialistsFilter({ specialists, specialties }: Speciali
                         ))
                     ) : (
                         <div className="flex-1 flex items-center justify-center py-8">
-                        <EmptyState className="w-full max-w-lg" icon={<Search className="w-6 h-6"/>}
-                        title="No matching specialists found" description="Try adjusting your search term, specialty selection, or maxium consultation fee."
-                        action={
-                            <Button variant="secondary" size="sm" onClick={handleResetFilters}>
-                                Clear Filters
-                            </Button>
-                        }
-                        />
+                            <EmptyState className="w-full max-w-lg" icon={<Search className="w-6 h-6" />}
+                                title="No matching specialists found" description="Try adjusting your search term, specialty selection, or maxium consultation fee."
+                                action={
+                                    <Button variant="secondary" size="sm" onClick={handleResetFilters}>
+                                        Clear Filters
+                                    </Button>
+                                }
+                            />
                         </div>
                     )}
                 </div>

@@ -58,7 +58,7 @@ export default function ProcessSection() {
                         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                             How MediCare Simplifies Your Clinical Path
                         </h2>
-                        <p className="text-slate-600 mt-1.5 text-base sm:text-base">
+                        <p className="text-slate-600 mt-1.5 text-base">
                             From first search to ongoing clinical notes, our platform eliminates administrative delays.
                         </p>
                     </div>
@@ -75,7 +75,7 @@ export default function ProcessSection() {
                                 <div className="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center mb-6 font-bold text-sky-700 text-base">
                                     {process.step}
                                 </div>
-                                <h3 className="text-lg font-bold text-slate-900 mb-2">
+                                <h3 className="text-xl font-bold text-slate-900 mb-2">
                                     {process.title}
                                 </h3>
 

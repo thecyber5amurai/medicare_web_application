@@ -1,11 +1,11 @@
-import Contact from "./components/Contact";
-import Faqs from "./components/Faqs";
+import Contact from "../components/contact/Contact";
+import Faqs from "../components/contact/Faqs";
 
 export default function ContactPage() {
     return (
-        <main>
+        <>
             <Contact />
-            <Faqs/>
-        </main>
+            <Faqs />
+        </>
     );
 }

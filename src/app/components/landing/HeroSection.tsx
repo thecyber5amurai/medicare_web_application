@@ -9,7 +9,7 @@ export default function HeroSection() {
 
                 <div className="grid items-center gap-12 lg:grid-cols-2">
                     <div>
-                        <p className="flex items-center gap-2 text-base font-semibold uppercase tracking-wide text-sky-700">
+                        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-sky-700">
                             <span className="h-2 w-2 rounded-full bg-sky-700" />
                             Board-certified clinical network
                         </p>

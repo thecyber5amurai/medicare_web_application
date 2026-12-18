@@ -50,9 +50,9 @@ export default function AboutSection() {
                 <div className="lg:col-span-5 space-y-6">
                     <div className="inline-flex items-center space-x-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-sky-700"></span>
-                        <span className="text-base font-bold tracking-wider text-sky-700 uppercase">About MediCare</span>
+                        <span className="text-xs font-bold tracking-wider text-sky-700 uppercase">About MediCare</span>
                     </div>
-                    <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Dedicated to Uncompromising Clinical Standards & Compassionate Care</h2>
+                    <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 tracking-tight leading-tight">Dedicated to Uncompromising Clinical Standards & Compassionate Care</h2>
                     <p className="text-gray-500 leading-relaxed text-base">Founded on the belief that healthcare must center on clinical precision, dignity, and personal connection, MediCare bridges advanced diagnostic infrastructure with an elite network of multidisciplinary physicians. Our integrated ambulatory campuses provide coordinated outpatient treatments, specialized diagnostics, and longitudinal preventive care under one roof.</p>
                     <div className='flex items-center gap-4'>
                         <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col justify-between gap-4">

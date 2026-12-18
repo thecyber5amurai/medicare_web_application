@@ -77,7 +77,7 @@ export default function Specialists() {
                                         {doc.icon}
                                     </div>
                                     <div>
-                                        <h3 className="font-semibold text-gray-900 text-lg">{doc.name}</h3>
+                                        <h3 className="font-semibold text-gray-900 text-xl">{doc.name}</h3>
                                         <p className="text-base text-gray-500">{doc.specialty}</p>
                                     </div>
                                 </div>
