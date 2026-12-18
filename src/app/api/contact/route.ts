@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { contactFormSchema } from "../../lib/validation/validation";
-import { createClient } from "../../lib/supabase/server";
+import { contactFormSchema } from "@/src/app/lib/validation/validation";
+import { createClient } from "@/src/app/lib/supabase/server";
 
 export async function POST(req: Request) {
     try {

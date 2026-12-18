@@ -1,8 +1,8 @@
 "use client";
 
 import { MessageCircleQuestion, SendHorizonal, Phone, Mail, MapPin, Clock, AlertCircle } from "lucide-react";
-import ContactCard from "../ContactCard";
-import { Button } from "../../components/ui/Button";
+import ContactCard from "./ContactCard";
+import { Button } from "../ui/Button";
 import { useForm } from "react-hook-form";
 import { contactFormSchema, ContactFormValues } from "../../lib/validation/validation";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -51,11 +51,11 @@ export default function Contact() {
             <div className="max-w-screen-2xl mx-auto space-y-10">
                 {/* The contact page heading */}
                 <div className="text-center space-y-3">
-                    <div className="inline-flex gap-2 items-center px-4 py-2 text-sm font-semibold tracking-wider bg-slate-200 text-slate-700 uppercase rounded-full">
+                    <div className="inline-flex gap-2 items-center px-4 py-2 text-xs font-semibold tracking-wider bg-slate-200 text-slate-700 uppercase rounded-full">
                         <MessageCircleQuestion className="w-6 h-6 text-sky-700" />
                         <span>GET IN TOUCH</span>
                     </div>
-                    <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight">We're Here to Help</h1>
+                    <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">We're Here to Help</h1>
                     <p className="max-w-2xl mx-auto text-base text-slate-600">Have questions about appointments, clinical departments, or patient care? Reach our dedicated care team or find quick answers below.</p>
                 </div>
 
@@ -63,27 +63,27 @@ export default function Contact() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-screen-7xl mx-auto py-5">
                     <div className="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
                         <div className="mb-6 space-y-3">
-                            <h2 className="text-2xl font-bold text-slate-900">Send an Inquiry</h2>
+                            <h2 className="text-xl font-bold text-slate-900">Send an Inquiry</h2>
                             <p className="text-sm text-slate-500">Our on-duty patient coordination team will respond within 4 business hours.</p>
                         </div>
                         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
                             <div>
-                                <label htmlFor="fullName" className="block text-sm font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Full Name <span className="text-red-500">*</span></label>
-                                <input type="text" id="fullName" placeholder="John Doe" required {...register("fullName")} className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-slate-400" />
+                                <label htmlFor="fullName" className="block text-sm font-medium  text-slate-700 mb-1.5">Full Name <span className="text-red-500">*</span></label>
+                                <input type="text" id="fullName" placeholder="John Doe" required {...register("fullName")} className="w-full px-4 py-2.5 text-base sm:text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-slate-400" />
                                 {errors.fullName && (
-                                    <p className="mt-1 text-sm text-red-600">{errors.fullName.message}</p>
+                                    <p className="mt-1 text-xs text-red-600">{errors.fullName.message}</p>
                                 )}
                             </div>
                             <div>
-                                <label htmlFor="email" className="block text-sm font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Email Address <span className="text-red-500">*</span></label>
-                                <input type="email" id="email" placeholder="patient@domain.com" required {...register("email")} className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-slate-400" />
+                                <label htmlFor="email" className="block text-sm font-medium  text-slate-700 mb-1.5">Email Address <span className="text-red-500">*</span></label>
+                                <input type="email" id="email" placeholder="patient@domain.com" required {...register("email")} className="w-full px-4 py-2.5 text-base sm:text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-slate-400" />
                                 {errors.email && (
-                                    <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
+                                    <p className="mt-1 text-xs text-red-600">{errors.email.message}</p>
                                 )}
                             </div>
                             <div>
-                                <label htmlFor="inquiryTopic" className="block text-sm font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Department / Inquiry Topic <span className="text-red-500">*</span></label>
-                                <select id="inquiryTopic" required {...register("inquiryTopic")} className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-slate-400">
+                                <label htmlFor="inquiryTopic" className="block text-sm font-medium  text-slate-700 mb-1.5">Department / Inquiry Topic <span className="text-red-500">*</span></label>
+                                <select id="inquiryTopic" required {...register("inquiryTopic")} className="w-full px-4 py-2.5 text-base sm:text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-slate-400">
                                     <option value="" disabled>Select clinic department or topic....</option>
                                     <option value="In-Clinic Appointment Scheduling">In-Clinic Appointment Scheduling</option>
                                     <option value="Cardiology & Heart Health">Cardiology & Heart Health</option>
@@ -91,14 +91,14 @@ export default function Contact() {
                                     <option value="Orthopedics & Sport Medicine">Orthopedics & Sport Medicine</option>
                                 </select>
                                 {errors.inquiryTopic && (
-                                    <p className="mt-1 text-sm text-red-600">{errors.inquiryTopic.message}</p>
+                                    <p className="mt-1 text-xs text-red-600">{errors.inquiryTopic.message}</p>
                                 )}
                             </div>
                             <div>
-                                <label htmlFor="message" className="block text-sm font-semibold uppercase tracking-wider text-slate-700 mb-1.5">Message <span className="text-red-500">*</span></label>
-                                <textarea id="message" rows={4} required  {...register("message")} placeholder="Please describe your inquiry, appointment preference, or clinical question..." className="w-full px-4 py-2.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-slate-400"></textarea>
+                                <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-1.5">Message <span className="text-red-500">*</span></label>
+                                <textarea id="message" rows={4} required  {...register("message")} placeholder="Please describe your inquiry, appointment preference, or clinical question..." className="w-full px-4 py-2.5 text-base sm:text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder:text-slate-400"></textarea>
                                 {errors.message && (
-                                    <p className="mt-1 text-sm text-red-600">{errors.message.message}</p>
+                                    <p className="mt-1 text-xs text-red-600">{errors.message.message}</p>
                                 )}
                             </div>
                             <Button type="submit" disabled={isSubmitting} size="md" variant="primary" className="gap-5">
@@ -110,7 +110,7 @@ export default function Contact() {
 
                     {/* The hospital contact info cards section*/}
                     <div className="lg:row-span-5 space-y-4 bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
-                        <h2 className="text-2xl font-bold text-slate-900">Direct Contact & Visiting</h2>
+                        <h2 className="text-xl font-bold text-slate-900">Direct Contact & Visiting</h2>
 
                         <div className="space-y-8">
 

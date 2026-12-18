@@ -79,14 +79,14 @@ export default function SpecializedUnits() {
                         <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                             Specialized Clinical Units
                         </h2>
-                        <p className="text-slate-600 mt-1.5 text-base sm:text-base">
+                        <p className="text-slate-600 mt-1.5 text-base">
                             Board-certified departments providing coordinated outpatient and diagnostic treatment paths.
                         </p>
                     </div>
 
                     <Link
                         href="/specialists"
-                        className="inline-flex items-center space-x-1.5 text-lg font-semibold text-sky-700 hover:text-blue-700 transition-colors group"
+                        className="inline-flex items-center space-x-1.5 text-base font-semibold text-sky-700 hover:text-blue-700 transition-colors group"
                     >
                         <span>View All Specialties</span>
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
